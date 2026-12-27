@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Egy snitt tervező</title><style>:root{--bg:#17171C;--k:#24242C;--k2:#33333E;--w:#fff;--m:#B9B9C6;--y:#FFD60A;--p:#FF4FA3;--b:#4DB8F0;--g:#4CD37B}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--w);font:18px/1.45 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
+main{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(28px,5.5vw,44px)}h2{font-size:clamp(22px,3.6vw,29px);margin:0 0 8px}h3{font-size:19px;margin:0 0 6px}
+p{margin:8px 0;max-width:64ch}a{color:var(--y)}
+nav{display:flex;gap:8px;margin:16px 0 20px;flex-wrap:wrap}
+button,.gomb{font:700 17px Arial,Helvetica,sans-serif;border:0;border-radius:10px;padding:12px 17px;background:var(--k2);color:var(--w);cursor:pointer;min-height:46px;touch-action:manipulation;display:inline-block}
+button:focus-visible,canvas:focus-visible,input:focus-visible,.gomb:focus-within,select:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+nav button{background:var(--k)}nav button[aria-selected=true],.fo,button[aria-pressed=true]{background:var(--y);color:#17171C}button:disabled{opacity:.4;cursor:default}
+.sor{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.er{display:grid;grid-template-columns:1fr 1fr;gap:16px}.doboz{background:var(--k);border-radius:14px;padding:16px 18px;margin:12px 0}
+canvas.t{width:100%;display:block;border-radius:14px;background:#0E0E12}
+.cs{display:grid;gap:4px;margin:12px 0}.cs>span{display:flex;justify-content:space-between;gap:10px;font-weight:700}.cs output{color:var(--y);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:36px;accent-color:var(--y);margin:0;touch-action:pan-y}
+input[type=text],input[type=number],input[type=date],input:not([type]),select{font:700 18px Calibri,"Segoe UI",sans-serif;background:var(--k2);color:var(--w);border:0;border-radius:10px;padding:10px 12px;min-height:46px;max-width:100%;color-scheme:dark}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.nagy{font:700 clamp(38px,8vw,64px)/1.05 Arial;color:var(--y);font-variant-numeric:tabular-nums}.kis{color:var(--m);font-size:16px}.jo{color:var(--g)}.rossz{color:var(--p)}
+@media(max-width:640px){.er{grid-template-columns:1fr}nav button{flex:1 1 30%;padding:11px 6px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.ket{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}.ket>div{min-width:0}
+#fe{width:100%;display:block;border-radius:12px;background:#0E0E12;touch-action:none;cursor:grab}#ke{width:100%;display:block;border-radius:12px;background:#000;aspect-ratio:16/9}
+.fa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.fa button{padding:8px 4px}.fa small{display:block;font:15px Calibri,sans-serif}
+.je{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}.je i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+ul{margin:8px 0;padding-left:20px}li{margin:5px 0}
+</style></head><body><main><h1>Egy snitt tervező</h1><p>Négy megálló, vágás nélkül. Fázisonként húzd a helyére a <b>kamerát</b>, a <b>színészt</b> és azt a pontot, <b>amit a kamera néz</b>. Aztán játszd le!</p>
+<div class="ket"><div><canvas id="ke" width="800" height="450" role="img" aria-label="Amit a kamera lát"></canvas><div class="doboz"><p id="ep" aria-live="polite"></p><div class="sor"><button class="fo" id="le">Lejátszás</button><button id="gy">12 mm</button></div></div></div>
+<div><canvas id="fe" width="700" height="560" tabindex="0" aria-label="Alaprajz. Tabulátor után a nyilakkal a kiválasztott pontot mozgatod, K, S és N betűvel váltasz a kamera, a színész és a nézett pont között."></canvas><div class="je"><span><i style="background:#FFD60A"></i>kamera</span><span><i style="background:#FF4FA3"></i>színész</span><span><i style="background:#4DB8F0"></i>ezt nézi a kamera</span></div></div></div>
+<div class="fa" id="fa"></div>
+<label class="cs"><span>Meddig áll itt a kamera? <output id="to"></output></span><input type="range" id="ti" min="1" max="12" step="1"></label>
+<label class="cs"><span>Mennyi idő alatt ér ide az előzőből? <output id="uo"></output></span><input type="range" id="ui" min="1" max="12" step="1"></label>
+<div class="doboz"><h2>Az ügyelő szerint</h2><ul id="ug" aria-live="polite"></ul></div>
+<div class="sor"><button id="ka">Húzok egy helyzetet</button><button id="al">Vissza a mintához</button></div><p id="kt" aria-live="polite"></p>
+<p style="margin:28px 0 0;font-size:15px"><a href="index.html" style="color:#9a9aa6">Többi app</a> · <a href="forrasok.html" style="color:#9a9aa6">Képek, hangok forrása</a></p></main><script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kl=(v,a,b)=>Math.max(a,Math.min(b,v)),hu=(n,d=0)=>n.toLocaleString('hu-HU',{maximumFractionDigits:d,minimumFractionDigits:0});
+function fulek(cb){const b=$$('nav [data-t]');const m=k=>{b.forEach(x=>{x.setAttribute('aria-selected',x.dataset.t==k)});$$('main>section').forEach(s=>s.hidden=s.id!=k);cb&&cb(k)};b.forEach(x=>x.onclick=()=>m(x.dataset.t));m(b[0].dataset.t);return m}
+function csuszka(id,f){const i=$('#'+id),o=$('#'+id+'o');const u=()=>{const r=f(+i.value);if(o&&r!=null)o.textContent=r};i.addEventListener('input',u);u();return i}
+
+const NE=['Megérkezik','Meglát','Reagál','Fordul'],TS=6.2,TV=5; // terem méter
+const MIN=()=>[{c:[5.3,4.4],s:[4.6,3.2],n:[3.4,2],t:2,u:1},{c:[2.75,2.75],s:[4,1.95],n:[2.75,1.75],t:3,u:4},{c:[3,2.4],s:[3.7,1.75],n:[3.7,1.75],t:4,u:3},{c:[2.85,2.5],s:[3.65,1.9],n:[4.4,2.3],t:4,u:3}];
+let P=MIN(),f=0,mm=12,fog='c',jat=0,t0=0;
+const lerp=(a,b,u)=>a+(b-a)*u,si=u=>u*u*(3-2*u),tav=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function allas(t){let e=0;for(let i=0;i<4;i++){if(i){if(t<e+P[i].u){const u=si((t-e)/P[i].u),k={};for(const q of'csn')k[q]=[0,1].map(j=>lerp(P[i-1][q][j],P[i][q][j],u));k.i=i;k.m=1;return k}e+=P[i].u}if(t<e+P[i].t||i==3)return{...P[i],i};e+=P[i].t}}
+const ossz=()=>P.reduce((a,p,i)=>a+p.t+(i?p.u:0),0);
+// kép a kamerából
+const K=$('#ke').getContext('2d');
+function kepe(a){const W=800,H=450,h=1.5,F=W*mm/17.3,dx=a.n[0]-a.c[0],dy=a.n[1]-a.c[1],L=Math.hypot(dx,dy)||1,ex=dx/L,ey=dy/L;const as=a.n[0]>1.8&&a.n[0]<3.4&&a.n[1]>1.15&&a.n[1]<2.25,ny=as?.75:1.5,dl=Math.atan2(h-ny,Math.max(L,.3))*(as?.9:1),cd=Math.cos(dl),sd=Math.sin(dl);
+const v=(x,y,z)=>{const X=x-a.c[0],Y=y-a.c[1],m=X*ex+Y*ey,o=-X*ey+Y*ex,q=z-h;return[o,q*cd+m*sd,m*cd-q*sd]};
+const pol=(ps,sz)=>{let q=ps.map(p=>v(...p)),r=[];for(let i=0;i<q.length;i++){const A=q[i],B=q[(i+1)%q.length],n=.06;if(A[2]>n)r.push(A);if(A[2]>n!=B[2]>n){const u=(n-A[2])/(B[2]-A[2]);r.push(A.map((w,j)=>lerp(w,B[j],u)))}}if(r.length<3)return;K.fillStyle=sz;K.beginPath();r.forEach(p=>K.lineTo(W/2+p[0]/p[2]*F,H/2-p[1]/p[2]*F));K.closePath();K.fill()};
+K.fillStyle='#2b2b34';K.fillRect(0,0,W,H);pol([[0,0,0],[TS,0,0],[TS,TV,0],[0,TV,0]],'#5b4632');for(let i=1;i<6;i++)pol([[i-.012,0,0],[i+.012,0,0],[i+.012,TV,0],[i-.012,TV,0]],'#4a3828');pol([[0,0,2.8],[TS,0,2.8],[TS,TV,2.8],[0,TV,2.8]],'#8d8a83');
+const fal=(x1,y1,x2,y2,s)=>pol([[x1,y1,0],[x2,y2,0],[x2,y2,2.8],[x1,y1,2.8]],s);fal(0,0,TS,0,'#9c8f7c');fal(0,0,0,TV,'#8a7e6d');fal(TS,0,TS,TV,'#857a6a');fal(0,TV,TS,TV,'#776d5f');
+pol([[.02,1.2,1],[.02,3,1],[.02,3,2.2],[.02,1.2,2.2]],'#bfe2f5');pol([[.03,2.06,1],[.03,2.14,1],[.03,2.14,2.2],[.03,2.06,2.2]],'#e9e4d8');pol([[TS-.02,1.9,0],[TS-.02,2.8,0],[TS-.02,2.8,2.05],[TS-.02,1.9,2.05]],'#4b3524');
+const db=[];const doboz=(x1,y1,x2,y2,z1,z2,c)=>{const o=[[[x1,y1],[x2,y1],c[1]],[[x2,y1],[x2,y2],c[2]],[[x2,y2],[x1,y2],c[1]],[[x1,y2],[x1,y1],c[2]]].map(([A,B,s])=>({d:tav([(A[0]+B[0])/2,(A[1]+B[1])/2],a.c),r:()=>pol([[...A,z1],[...B,z1],[...B,z2],[...A,z2]],s)}));o.sort((p,q)=>q.d-p.d).forEach(p=>p.r());pol([[x1,y1,z2],[x2,y1,z2],[x2,y2,z2],[x1,y2,z2]],c[0])};
+db.push([tav([2.6,1.7],a.c),()=>{[[2,1.35],[3.2,1.35],[2,2.05],[3.2,2.05]].forEach(([x,y])=>doboz(x-.03,y-.03,x+.03,y+.03,0,.68,['#6b4320','#6b4320','#5b3819']));doboz(1.95,1.3,3.25,2.1,.68,.75,['#c9803a','#9c5f27','#8a5322']);pol([[2.6,1.65,.755],[2.9,1.65,.755],[2.9,1.87,.755],[2.6,1.87,.755]],'#fff6dc')}]);
+db.push([tav(a.s,a.c),()=>{const rx=-ey,ry=ex,B=(w,z,s,ov)=>{const n=20,ps=[];for(let i=0;i<n;i++){const g=i/n*6.283,o=Math.cos(g)*w,q=z[0]+(Math.sin(g)+1)/2*(z[1]-z[0]);ps.push([a.s[0]+rx*o,a.s[1]+ry*o,q])}pol(ps,s)},T=(w1,w2,z1,z2,s)=>pol([[-w1,z1],[w1,z1],[w2,z2],[-w2,z2]].map(([o,z])=>[a.s[0]+rx*o,a.s[1]+ry*o,z]),s);T(.13,.17,0,.92,'#2b3342');B(.24,[.75,1.5],'#d6452f');T(.24,.22,.85,1.25,'#d6452f');T(.05,.05,1.4,1.56,'#b98468');B(.105,[1.5,1.78],'#d9a27f');B(.112,[1.65,1.81],'#3a2618')}]);
+db.sort((p,q)=>q[0]-p[0]).forEach(p=>p[1]());
+const s=v(...a.s,1.6),fx=s[2]>.06?s[0]/s[2]*F/(W/2):9,lat=Math.abs(fx)<1.02,ar=s[2]>.06?H/F*s[2]:9;return{lat,ar,nev:!lat?'a színész nincs képben':ar<.45?'szuperközeli':ar<.8?'közeli':ar<1.25?'félközeli':ar<2?'szekond':'kistotál vagy totál'}}
+// alaprajz
+const C=$('#fe').getContext('2d'),M=104,O=[28,20],px=p=>[O[0]+p[0]*M,O[1]+p[1]*M];
+function alap(a){C.clearRect(0,0,700,560);C.fillStyle='#24242C';C.fillRect(O[0],O[1],TS*M,TV*M);C.strokeStyle='#B9B9C6';C.lineWidth=6;C.strokeRect(O[0],O[1],TS*M,TV*M);const cs=(x1,y1,x2,y2,s)=>{C.strokeStyle=s;C.lineWidth=10;C.beginPath();C.moveTo(...px([x1,y1]));C.lineTo(...px([x2,y2]));C.stroke()};cs(0,1.2,0,3,'#4DB8F0');cs(TS,1.9,TS,2.8,'#C9803A');
+C.fillStyle='#C9803A';C.fillRect(...px([1.95,1.3]),1.3*M,.8*M);C.fillStyle='#17171C';C.font='700 20px Arial';C.textAlign='center';C.fillText('asztal',...px([2.6,1.78]));C.fillStyle='#B9B9C6';C.save();C.translate(...px([.22,2.1]));C.rotate(-Math.PI/2);C.fillText('ablak',0,0);C.restore();C.save();C.translate(...px([TS-.14,2.35]));C.rotate(-Math.PI/2);C.fillText('ajtó',0,0);C.restore();
+const ut=(q,s)=>{C.strokeStyle=s;C.lineWidth=3;C.setLineDash([8,8]);C.beginPath();P.forEach(p=>C.lineTo(...px(p[q])));C.stroke();C.setLineDash([])};ut('s','#FF4FA3');ut('c','#FFD60A');
+const g=Math.atan2(a.n[1]-a.c[1],a.n[0]-a.c[0]),w=Math.atan(8.65/mm),[x,y]=px(a.c);C.save();C.beginPath();C.rect(O[0],O[1],TS*M,TV*M);C.clip();C.fillStyle='rgba(255,214,10,.17)';C.beginPath();C.moveTo(x,y);C.arc(x,y,900,g-w,g+w);C.fill();C.restore();
+P.forEach((p,i)=>{if(i==f&&!jat)return;[['s','#FF4FA3'],['c','#FFD60A']].forEach(([q,s])=>{C.globalAlpha=.45;kor(px(p[q]),13,s,i+1);C.globalAlpha=1})});
+kor(px(a.n),fog=='n'?15:11,'#4DB8F0','');kor(px(a.s),20,'#FF4FA3',jat?'':f+1);kor(px(a.c),20,'#FFD60A',jat?'':f+1);if(!jat){C.strokeStyle='#fff';C.lineWidth=3;C.beginPath();C.arc(...px(a[fog]),fog=='n'?19:24,0,7);C.stroke()}}
+function kor([x,y],r,s,t){C.fillStyle=s;C.beginPath();C.arc(x,y,r,0,7);C.fill();if(t){C.fillStyle='#17171C';C.font='700 '+Math.round(r*1.1)+'px Arial';C.textAlign='center';C.fillText(t,x,y+r*.4)}}
+function ugyel(){const l=[];let rossz=0;P.forEach((p,i)=>{const nev=NE[i];if(i){const v=tav(p.c,P[i-1].c)/p.u,vs=tav(p.s,P[i-1].s)/p.u;if(v>1.3){l.push(`<b>${i}→${i+1}:</b> futnod kellene a kamerával (${v.toFixed(1).replace('.',',')} m/s). Adj rá több időt!`);rossz++}if(vs>1.6){l.push(`<b>${i}→${i+1}:</b> a színész rohan. Direkt?`)}
+for(let k=1;k<12;k++){const u=si(k/12),c=[0,1].map(j=>lerp(P[i-1].c[j],p.c[j],u)),s=[0,1].map(j=>lerp(P[i-1].s[j],p.s[j],u));if(tav(c,s)<.35){l.push(`<b>${i}→${i+1}:</b> a kamera átmegy a színészen. Kerüld ki, vagy rejts ide vágást!`);rossz++;break}}
+for(let k=0;k<=12;k++){const u=si(k/12),c=[0,1].map(j=>lerp(P[i-1].c[j],p.c[j],u));if(c[0]>1.9&&c[0]<3.3&&c[1]>1.25&&c[1]<2.15){l.push(`<b>${i}→${i+1}:</b> az asztal útban van. Menj körbe!`);rossz++;break}}}
+if(i!=1&&!kepe({...p,i}).lat)l.push(`<b>${i+1}. ${nev}:</b> a színész nincs a képben. Ha nem ez a cél, fordítsd arra a kamerát.`)});const o=ossz();const pl=new Set(P.map(p=>kepe(p).nev));if(pl.size<3)l.push('Mind a négy megálló hasonló méretű kép. <b>Menj közelebb</b> legalább egyszer!');if(o>45)l.push('Ez már '+o+' másodperc. Hosszú, de lehet: legyen minden megállónál új információ.');if(!rossz&&!l.length)l.push('<span class="jo">Ez felvehető.</span> Ragasszátok fel a jeleket, és jöhet a próba kamera nélkül.');$('#ug').innerHTML=l.map(x=>'<li>'+x+'</li>').join('')}
+function rajz(){const a={...P[f],i:f};ugyel();alap(a);const q=kepe(a);$('#ep').innerHTML=`<b>${f+1}. ${NE[f]}:</b> ${q.nev}. Az egész snitt <b>${ossz()} másodperc</b>.`;$('#fa').innerHTML=NE.map((n,i)=>`<button data-i="${i}" aria-pressed="${i==f}">${i+1}<small>${n}</small></button>`).join('');$$('#fa button').forEach(b=>b.onclick=()=>{allj();f=+b.dataset.i;rajz()});$('#ti').value=P[f].t;$('#to').textContent=P[f].t+' mp';$('#ui').value=P[f].u;$('#uo').textContent=f?P[f].u+' mp':'ez az eleje';$('#ui').disabled=!f}
+$('#ti').oninput=e=>{P[f].t=+e.target.value;rajz()};$('#ui').oninput=e=>{P[f].u=+e.target.value;rajz()};
+const E=$('#fe');const hol=e=>{const r=E.getBoundingClientRect();return[((e.clientX-r.left)/r.width*700-O[0])/M,((e.clientY-r.top)/r.height*560-O[1])/M]};let huz=0;const tesz=(q,p)=>{P[f][q]=[Math.max(.1,Math.min(TS-.1,p[0])),Math.max(.1,Math.min(TV-.1,p[1]))]};
+E.onpointerdown=e=>{allj();const p=hol(e),l=['c','s','n'].map(q=>[tav(p,P[f][q]),q]).sort((a,b)=>a[0]-b[0])[0];if(l[0]<.5){fog=l[1];huz=1;E.setPointerCapture(e.pointerId)}rajz()};E.onpointermove=e=>{if(huz){tesz(fog,hol(e));rajz()}};E.onpointerup=E.onpointercancel=()=>huz=0;
+E.onkeydown=e=>{const d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key],b={k:'c',s:'s',n:'n'}[e.key.toLowerCase()];if(b)fog=b;else if(d)tesz(fog,P[f][fog].map((v,i)=>v+d[i]));else return;e.preventDefault();allj();rajz()};
+function allj(){if(jat){cancelAnimationFrame(jat);jat=0;$('#le').textContent='Lejátszás'}}
+function lep(t){if(!t0)t0=t;const s=(t-t0)/1000;if(s>=ossz()){allj();f=3;return rajz()}const a=allas(s);f=a.i;alap(a);const q=kepe(a);$('#ep').innerHTML=`<b>${s.toFixed(0)} mp</b> · ${a.m?'úton':(a.i+1)+'. '+NE[a.i]} · ${q.nev}`;jat=requestAnimationFrame(lep)}
+$('#le').onclick=()=>{if(jat){allj();return rajz()}t0=0;$('#le').textContent='Állj';jat=requestAnimationFrame(lep)};
+$('#gy').onclick=()=>{mm=mm==12?25:12;$('#gy').textContent=mm+' mm';if(!jat)rajz()};$('#al').onclick=()=>{allj();P=MIN();f=0;$('#kt').textContent='';rajz()};
+const KA=['Hazaér. Az asztalon ott egy levél. Elolvassa. Valaki áll az ajtóban.','Bejön telefonálva. Meglátja, hogy nyitva az ablak. Elhallgat. Odamegy, és kinéz.','Keresi a kulcsát. Az asztalon van, egy idegen bögre mellett. Megérinti: meleg. Az ajtó felé fordul.','Bejön, leteszi a tortát. Meglátja a négy tányért. Hármat elvesz. Leül egyedül.','Berohan, elkésett. Üres a terem. Leül megkönnyebbülve. Hátrafordul: mindenki mögötte ült.'];let kn=-1;$('#ka').onclick=()=>{kn=(kn+1)%KA.length;$('#kt').innerHTML='<b>'+KA[kn]+'</b><br>Tervezd meg! Hol áll meg a kamera a négy mondatnál?'};
+rajz();
+</script></body></html>

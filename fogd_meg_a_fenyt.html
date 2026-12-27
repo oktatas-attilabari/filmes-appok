@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fogd meg a fényt</title><style>:root{--bg:#17171C;--k:#24242C;--k2:#33333E;--w:#fff;--m:#B9B9C6;--y:#FFD60A;--p:#FF4FA3;--b:#4DB8F0;--g:#4CD37B}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--w);font:18px/1.45 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
+main{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(28px,5.5vw,44px)}h2{font-size:clamp(22px,3.6vw,29px);margin:0 0 8px}h3{font-size:19px;margin:0 0 6px}
+p{margin:8px 0;max-width:64ch}a{color:var(--y)}
+nav{display:flex;gap:8px;margin:16px 0 20px;flex-wrap:wrap}
+button,.gomb{font:700 17px Arial,Helvetica,sans-serif;border:0;border-radius:10px;padding:12px 17px;background:var(--k2);color:var(--w);cursor:pointer;min-height:46px;touch-action:manipulation;display:inline-block}
+button:focus-visible,canvas:focus-visible,input:focus-visible,.gomb:focus-within,select:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+nav button{background:var(--k)}nav button[aria-selected=true],.fo,button[aria-pressed=true]{background:var(--y);color:#17171C}button:disabled{opacity:.4;cursor:default}
+.sor{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.er{display:grid;grid-template-columns:1fr 1fr;gap:16px}.doboz{background:var(--k);border-radius:14px;padding:16px 18px;margin:12px 0}
+canvas.t{width:100%;display:block;border-radius:14px;background:#0E0E12}
+.cs{display:grid;gap:4px;margin:12px 0}.cs>span{display:flex;justify-content:space-between;gap:10px;font-weight:700}.cs output{color:var(--y);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:36px;accent-color:var(--y);margin:0;touch-action:pan-y}
+input[type=text],input[type=number],input[type=date],input:not([type]),select{font:700 18px Calibri,"Segoe UI",sans-serif;background:var(--k2);color:var(--w);border:0;border-radius:10px;padding:10px 12px;min-height:46px;max-width:100%;color-scheme:dark}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.nagy{font:700 clamp(38px,8vw,64px)/1.05 Arial;color:var(--y);font-variant-numeric:tabular-nums}.kis{color:var(--m);font-size:16px}.jo{color:var(--g)}.rossz{color:var(--p)}
+@media(max-width:640px){.er{grid-template-columns:1fr}nav button{flex:1 1 30%;padding:11px 6px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#c{touch-action:none;cursor:grab}.ket{display:grid;grid-template-columns:2.2fr 1fr;gap:14px}@media(max-width:640px){.ket{grid-template-columns:1fr}#kep{max-width:260px}}
+</style></head><body><main><h1>Fogd meg a fényt</h1>
+<nav role="tablist"><button role="tab" data-t="a">1. Tedd élesre!</button><button role="tab" data-t="b">2. Lyuk vagy lencse?</button></nav>
+<section id="a"><h2 id="fe">Húzd a lencsét, amíg éles nem lesz a gyertya</h2><p id="fa"></p></section>
+<section id="b" hidden><h2>Vedd ki a lencsét</h2><p>A lencse nélküli doboz a sötétkamra. Szűkítsd a rekeszt, és nézd, mi lesz a képpel. Aztán tedd vissza a lencsét, és nyisd ki.</p><div class="sor"><button id="lb" aria-pressed="true">Lencse be</button></div></section>
+<div class="ket"><canvas class="t" id="c" width="1200" height="560" role="img" aria-label="Gyertya, lencse és érzékelő, köztük fénysugarak"></canvas><div><canvas class="t" id="kep" width="420" height="420" role="img" aria-label="A kép az érzékelőn"></canvas><p class="kis" id="kt">Ezt látja az érzékelő.</p></div></div>
+<div class="er"><div class="cs"><span>Gyertya távolsága<output id="tao"></output></span><input type="range" id="ta" aria-label="Gyertya távolsága" min="0" max="100" value="55"></div><div class="cs"><span>Rekesz<output id="reo"></output></span><input type="range" id="re" aria-label="Rekesz nyílása" min="0" max="5" step="1" value="1"></div></div>
+<div class="sor"><button class="fo" id="uj" hidden>Következő</button></div>
+<p style="margin:28px 0 0;font-size:15px"><a href="index.html" style="color:#9a9aa6">Többi app</a> · <a href="forrasok.html" style="color:#9a9aa6">Képek, hangok forrása</a></p></main><script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kl=(v,a,b)=>Math.max(a,Math.min(b,v)),hu=(n,d=0)=>n.toLocaleString('hu-HU',{maximumFractionDigits:d,minimumFractionDigits:0});
+function fulek(cb){const b=$$('nav [data-t]');const m=k=>{b.forEach(x=>{x.setAttribute('aria-selected',x.dataset.t==k)});$$('main>section').forEach(s=>s.hidden=s.id!=k);cb&&cb(k)};b.forEach(x=>x.onclick=()=>m(x.dataset.t));m(b[0].dataset.t);return m}
+function csuszka(id,f){const i=$('#'+id),o=$('#'+id+'o');const u=()=>{const r=f(+i.value);if(o&&r!=null)o.textContent=r};i.addEventListener('input',u);u();return i}
+
+const cx=$('#c').getContext('2d'),kx=$('#kep').getContext('2d');const SZ=1120,KY=300,F=150,FN=['f/2','f/2,8','f/4','f/5,6','f/8','f/16'],AP=[120,85,60,42,30,14];let tav=0,re=1,Lx=930,lencse=1,ful='a',gy=null,szint=0,kesz=0;
+const gyx=()=>60+tav*440;// a gyertya helye
+const raj=document.createElement('canvas');raj.width=raj.height=420;function gyertya(x,s){x.save();x.scale(s,s);x.fillStyle='#F4EFE3';x.fillRect(-16,0,32,110);x.fillStyle='#17171C';x.fillRect(-2,-14,4,16);const g=x.createRadialGradient(0,-36,2,0,-34,34);g.addColorStop(0,'#fff');g.addColorStop(.4,'#FFD60A');g.addColorStop(1,'#FF7A00');x.fillStyle=g;x.beginPath();x.moveTo(0,-84);x.bezierCurveTo(30,-44,22,-12,0,-12);x.bezierCurveTo(-22,-12,-30,-44,0,-84);x.fill();x.restore()}
+const kepv=()=>{const d=Lx-gyx();return d>F+4?1/(1/F-1/d):1e5},elt=()=>{const s=SZ-Lx;return lencse?AP[re]*2*Math.abs(s-kepv())/kepv():AP[re]*2*(1+s/(Lx-gyx()))};
+function rajzol(){const g=gyx(),di=kepv(),A=AP[re],s=SZ-Lx,fy=KY-70;cx.clearRect(0,0,1200,560);cx.fillStyle='#24242C';cx.fillRect(Lx-40,60,SZ+30-Lx+40,480);cx.fillStyle='#0E0E12';cx.fillRect(Lx,80,SZ-Lx,440);
+cx.strokeStyle='#3b3b48';cx.setLineDash([8,10]);cx.lineWidth=2;cx.beginPath();cx.moveTo(20,KY);cx.lineTo(SZ,KY);cx.stroke();cx.setLineDash([]);
+cx.save();cx.translate(g,KY+14);gyertya(cx,1);cx.restore();
+const H=KY-24-fy;const iy=KY+(KY-fy)*di/(Lx-g);for(let i=-3;i<=3;i++){const ly=KY+A*i/3;cx.strokeStyle=i%3?'rgba(255,214,10,.45)':'#FFD60A';cx.lineWidth=3;cx.beginPath();cx.moveTo(g,fy);cx.lineTo(Lx,ly);let y2;if(lencse)y2=di>9e4?ly+(ly-fy)*0+(KY-fy)*s/(Lx-g)-0:ly+(iy-ly)*s/di;else y2=ly+(ly-fy)*s/(Lx-g);cx.lineTo(SZ,y2);cx.stroke()}
+cx.fillStyle='#8A8A96';cx.fillRect(Lx-7,80,14,KY-A-80);cx.fillRect(Lx-7,KY+A,14,520-KY-A);if(lencse){cx.fillStyle='rgba(140,210,245,.75)';cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(Lx,KY-150);cx.quadraticCurveTo(Lx+44,KY,Lx,KY+150);cx.quadraticCurveTo(Lx-44,KY,Lx,KY-150);cx.fill();cx.stroke()}
+cx.fillStyle='#4DB8F0';cx.fillRect(SZ,90,14,420);cx.fillStyle='#fff';cx.font='700 26px Arial';cx.textAlign='center';cx.fillText('érzékelő',SZ-40,48);cx.fillText(lencse?'◀ lencse ▶':'lyuk',Math.min(Lx,960),48);
+const b=elt();const r=raj.getContext('2d');r.fillStyle='#0E0E12';r.fillRect(0,0,420,420);r.save();r.translate(210,190);r.rotate(Math.PI);const m=lencse?1.35*Math.min(1.6,Math.max(.45,s/(Lx-g)*2.6)):1.2;gyertya(r,m);r.restore();kx.fillStyle='#0E0E12';kx.fillRect(0,0,420,420);const feny=lencse?1.25*Math.pow(.86,re):[1.1,.95,.8,.62,.46,.28][re];kx.filter=`blur(${Math.min(60,b*(lencse?.42:.22)).toFixed(1)}px) brightness(${feny})`;kx.drawImage(raj,0,0);kx.filter='none';
+if(ful=='a'){const jo=b<5&&re<3;if(jo&&!kesz&&!gy){kesz=1;$('#fa').innerHTML='<b class="jo">Éles!</b> A fénysugarak pont az érzékelőn találkoznak. '+T[szint][1];$('#uj').hidden=false}else if(!kesz)$('#fa').innerHTML=T[szint][0]+(b<16&&b>=5?' <b>Már majdnem.</b>':'')}
+else $('#kt').innerHTML=lencse?'Lencsével a tágra nyitott rekesz is éles képet ad, ha jó helyen van a lencse. Ez a két dolog egyszerre: <b>sok fény és élesség</b>.':'Lencse nélkül csak a szűk lyuk rajzol. <b>Kis lyuk: élesebb, de sötét.</b>'}
+const T=[['A gyertya egyetlen pontjából sok fénysugár indul el. A lencse összegyűjti őket. Fogd meg a lencsét, és húzd!','Ezt csinálja az autofókusz.'],['Közelebb hoztam a gyertyát. Merre kell vinni a lencsét?','Ha közelebb van a téma, a lencsének távolabb kell mennie az érzékelőtől. Ezért nyúlik meg a makróobjektív.'],['Most messze van. Merre viszed?','Messze lévő témánál a lencse közel megy az érzékelőhöz. Végtelennél ez a távolság pont a gyújtótávolság.']],TA=[55,95,5];
+const fokt=()=>{$('#ta').value=TA[szint];tav=TA[szint]/100;kesz=0;$('#uj').hidden=true;Lx=[1040,960,850][szint];if(szint==0)Lx=830;rajzol()};
+$('#uj').onclick=()=>{szint=(szint+1)%3;fokt()};$('#lb').onclick=e=>{lencse=!lencse;e.target.setAttribute('aria-pressed',!!lencse);e.target.textContent=lencse?'Lencse be':'Lencse ki';rajzol()};
+const X=e=>{const r=$('#c').getBoundingClientRect();return(e.clientX-r.left)*1200/r.width};$('#c').onpointerdown=e=>{const x=X(e);gy=Math.abs(x-gyx())<70?'g':'l';$('#c').setPointerCapture(e.pointerId)};$('#c').onpointermove=e=>{if(!gy)return;const x=X(e);if(gy=='g'){tav=kl((x-60)/440,0,1);$('#ta').value=tav*100;$('#tao').textContent=['nagyon messze','messze','közepes','közel','nagyon közel'][Math.min(4,Math.floor(tav*5))]}else Lx=kl(x,790,1090);rajzol()};$('#c').onpointerup=$('#c').onpointercancel=()=>{gy=null;rajzol()};
+$('#c').tabIndex=0;$('#c').onkeydown=e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){Lx=kl(Lx+(e.key=='ArrowLeft'?-3:3),790,1090);rajzol();e.preventDefault()}};
+csuszka('ta',v=>{tav=v/100;setTimeout(rajzol);return['nagyon messze','messze','közepes','közel','nagyon közel'][Math.min(4,Math.floor(v/20.1))]});csuszka('re',v=>{re=v;setTimeout(rajzol);return FN[v]});
+fulek(k=>{ful=k;if(k=='a'){lencse=1;$('#lb').setAttribute('aria-pressed',true);$('#lb').textContent='Lencse be';$('#kt').textContent='Ezt látja az érzékelő. Fejjel lefelé, mint a sötétkamra.'}else{lencse=0;$('#lb').setAttribute('aria-pressed',false);$('#lb').textContent='Lencse ki';$('#re').value=0;re=0;$('#reo').textContent=FN[0];$('#uj').hidden=true}rajzol()});fokt();
+</script></body></html>

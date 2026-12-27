@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Időgép</title><style>:root{--bg:#17171C;--k:#24242C;--k2:#33333E;--w:#fff;--m:#B9B9C6;--y:#FFD60A;--p:#FF4FA3;--b:#4DB8F0;--g:#4CD37B}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--w);font:18px/1.45 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
+main{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(28px,5.5vw,44px)}h2{font-size:clamp(22px,3.6vw,29px);margin:0 0 8px}h3{font-size:19px;margin:0 0 6px}
+p{margin:8px 0;max-width:64ch}a{color:var(--y)}
+nav{display:flex;gap:8px;margin:16px 0 20px;flex-wrap:wrap}
+button,.gomb{font:700 17px Arial,Helvetica,sans-serif;border:0;border-radius:10px;padding:12px 17px;background:var(--k2);color:var(--w);cursor:pointer;min-height:46px;touch-action:manipulation;display:inline-block}
+button:focus-visible,canvas:focus-visible,input:focus-visible,.gomb:focus-within,select:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+nav button{background:var(--k)}nav button[aria-selected=true],.fo,button[aria-pressed=true]{background:var(--y);color:#17171C}button:disabled{opacity:.4;cursor:default}
+.sor{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.er{display:grid;grid-template-columns:1fr 1fr;gap:16px}.doboz{background:var(--k);border-radius:14px;padding:16px 18px;margin:12px 0}
+canvas.t{width:100%;display:block;border-radius:14px;background:#0E0E12}
+.cs{display:grid;gap:4px;margin:12px 0}.cs>span{display:flex;justify-content:space-between;gap:10px;font-weight:700}.cs output{color:var(--y);font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:36px;accent-color:var(--y);margin:0;touch-action:pan-y}
+input[type=text],input[type=number],input[type=date],input:not([type]),select{font:700 18px Calibri,"Segoe UI",sans-serif;background:var(--k2);color:var(--w);border:0;border-radius:10px;padding:10px 12px;min-height:46px;max-width:100%;color-scheme:dark}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.nagy{font:700 clamp(38px,8vw,64px)/1.05 Arial;color:var(--y);font-variant-numeric:tabular-nums}.kis{color:var(--m);font-size:16px}.jo{color:var(--g)}.rossz{color:var(--p)}
+@media(max-width:640px){.er{grid-template-columns:1fr}nav button{flex:1 1 30%;padding:11px 6px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+canvas.k{width:100%;display:block;border-radius:12px;background:#000;aspect-ratio:16/9}
+.sz{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.sz div{background:var(--k);border-radius:14px;padding:12px 16px}.sz .nagy{font-size:clamp(28px,5vw,42px)}
+.ar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+</style></head><body><main><h1>Időgép</h1><p>Egy óra tíz másodpercben, vagy fél másodperc tízben. <b>Állítsd be, és nézd meg, mielőtt kimész!</b></p>
+<nav role="tablist"><button role="tab" data-t="gy">Gyorsítás</button><button role="tab" data-t="la">Lassítás</button></nav>
+<section id="gy"><canvas class="k" id="gk" width="960" height="540" role="img" aria-label="Tér felhőkkel, villamossal, járókelőkkel, ahogy a gyorsított filmen látszana"></canvas>
+<div class="sz"><div><span>Ennyi időnként egy kép</span><div class="nagy" id="ik"></div></div><div><span>Ennyi kép kell</span><div class="nagy" id="db"></div></div><div><span>Ennyiszer gyorsabb</span><div class="nagy" id="sx"></div></div></div>
+<div class="ar" id="mi"></div>
+<label class="cs"><span>Meddig áll kint a kamera? <output id="po"></output></span><input type="range" id="pe" min="0" max="8"></label>
+<label class="cs"><span>Milyen hosszú legyen a film? <output id="fo"></output></span><input type="range" id="fi" min="4" max="30"></label>
+<label class="cs"><span>Záridő <output id="zo"></output></span><input type="range" id="za" min="0" max="7"></label>
+<div class="doboz" id="gm" aria-live="polite"></div></section>
+<section id="la" hidden><canvas class="k" id="lk" width="960" height="540" role="img" aria-label="Vízbe eső labda, lassítva"></canvas>
+<div class="ar" id="fp"></div><div class="sor"><button id="ut" aria-pressed="false">Csal: 25 kép, utólag lassítva</button></div>
+<div class="sz"><div><span>Fél másodpercből lesz</span><div class="nagy" id="lh"></div></div><div><span>Záridő</span><div class="nagy" id="lz"></div></div><div><span>Ennyi fényt veszítesz</span><div class="nagy" id="lf"></div></div></div>
+<div class="doboz" id="lm" aria-live="polite"></div></section>
+<p style="margin:28px 0 0;font-size:15px"><a href="index.html" style="color:#9a9aa6">Többi app</a> · <a href="forrasok.html" style="color:#9a9aa6">Képek, hangok forrása</a></p></main><script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],kl=(v,a,b)=>Math.max(a,Math.min(b,v)),hu=(n,d=0)=>n.toLocaleString('hu-HU',{maximumFractionDigits:d,minimumFractionDigits:0});
+function fulek(cb){const b=$$('nav [data-t]');const m=k=>{b.forEach(x=>{x.setAttribute('aria-selected',x.dataset.t==k)});$$('main>section').forEach(s=>s.hidden=s.id!=k);cb&&cb(k)};b.forEach(x=>x.onclick=()=>m(x.dataset.t));m(b[0].dataset.t);return m}
+function csuszka(id,f){const i=$('#'+id),o=$('#'+id+'o');const u=()=>{const r=f(+i.value);if(o&&r!=null)o.textContent=r};i.addEventListener('input',u);u();return i}
+
+const PE=[5,10,20,30,45,60,90,120,180],ZA=[1/500,1/125,1/30,1/8,1/2,1,2,4],ZN=['1/500','1/125','1/30','1/8','1/2','1 mp','2 mp','4 mp'];
+const TE=[['Felhők',60,10,2],['Emberek a téren',10,10,4],['Naplemente',90,12,1],['Virág nyílik',180,8,1]];
+let pe=5,fi=10,za=1;const zaj=n=>{const x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)},lp=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u));
+const G=$('#gk').getContext('2d'),sz3=(a,b,u)=>`rgb(${a.map((v,i)=>Math.round(lp(v,b[i],u)))})`;
+// T: valódi idő mp-ben; s: záridő; H: teljes hossz (a nap a végén megy le, ha 90 perc vagy több)
+function ter(T,s,H){const W=960,h=540,ho=390,este=H>=5400?T/H:.12,e=Math.max(0,(este-.35)/.65);const g=G.createLinearGradient(0,0,0,ho),c=(a,b,d)=>e<.6?sz3(a,b,e/.6):sz3(b,d,(e-.6)/.4);g.addColorStop(0,c([92,160,214],[92,86,140],[14,20,52]));g.addColorStop(1,c([200,226,240],[255,150,80],[52,62,110]));G.fillStyle=g;G.fillRect(0,0,W,ho);
+const nx=lp(560,800,este),ny=lp(90,ho+60,este);G.fillStyle=e>.5?'#ffcf80':'#fff6d8';G.beginPath();G.arc(nx,ny,26,0,7);G.fill();
+const fv=1.1;for(let i=0;i<9;i++){const w=130+zaj(i)*150,x0=zaj(i+20)*1400,y=40+zaj(i+40)*190,sp=fv*(.7+zaj(i+60)*.6);const n=Math.min(7,1+Math.floor(sp*s/3));for(let k=0;k<n;k++){const x=((x0+sp*(T+s*k/n))%1400)-240;G.fillStyle=e<.6?`rgba(255,${Math.round(255-60*e)},${Math.round(255-120*e)},${.5/n})`:`rgba(90,90,140,${.5/n})`;for(let q=0;q<4;q++){const bw=w*(.38+.22*zaj(i*7+q));G.beginPath();G.ellipse(x+w*(.15+.23*q),y+((q%2)?-9:4)+6*Math.sin(T/70+i+q),bw*.5,20+16*zaj(i*3+q),0,0,7);G.fill()}}}
+// házsor
+const H1=[[0,150,170],[150,110,205],[262,150,180],[655,140,190],[797,163,165]];const hs=sz3([214,190,150],[52,44,62],e);H1.forEach(([x,w,b],i)=>{G.fillStyle=i%2?hs:sz3([196,170,136],[46,38,56],e);G.fillRect(x,ho-b,w,b);for(let a=0;a<3;a++)for(let q=0;q<Math.floor(w/30);q++){const on=e>.45&&zaj(i*50+a*9+q)<(e-.4)*1.3;G.fillStyle=on?'#ffd274':sz3([92,110,128],[26,26,42],e);G.fillRect(x+10+q*30,ho-b+18+a*46,15,25)}});
+G.fillStyle=sz3([226,205,166],[62,50,66],e);G.fillRect(420,ho-150,230,150);G.fillRect(505,ho-280,60,140);G.fillStyle=sz3([120,70,60],[34,24,40],e);G.beginPath();G.moveTo(497,ho-280);G.lineTo(535,ho-345);G.lineTo(573,ho-280);G.fill();const o=Math.floor(T/60)/60*6.283;G.fillStyle=e>.45?'#ffe9b0':'#f8f4e6';G.beginPath();G.arc(535,ho-245,20,0,7);G.fill();G.strokeStyle='#222';G.lineWidth=3;G.beginPath();G.moveTo(535,ho-245);G.lineTo(535+15*Math.sin(o),ho-245-15*Math.cos(o));G.moveTo(535,ho-245);G.lineTo(535+9*Math.sin(o/12+5),ho-245-9*Math.cos(o/12+5));G.stroke();
+G.fillStyle=sz3([176,170,160],[48,46,62],e);G.fillRect(0,ho,W,h-ho);G.fillStyle=sz3([110,108,106],[30,30,42],e);G.fillRect(0,ho+26,W,4);G.fillRect(0,ho+38,W,4);
+// villamos: 6 percenként, 130 képpont/mp
+for(let k=0;k<2;k++){const tt=((T+k*190)%360);const r=130,x=tt*r-300;const n=Math.max(1,Math.min(24,Math.round(r*s/18)));for(let q=0;q<n;q++){const X=k?W-(x+r*s*q/n)-260:x+r*s*q/n;if(X>W||X<-260)continue;G.globalAlpha=1/n;G.fillStyle='#f0c020';G.fillRect(X,ho-22,260,54);G.fillStyle=e>.45?'#fff0b8':'#33424e';for(let a=0;a<6;a++)G.fillRect(X+12+a*41,ho-13,32,20)}G.globalAlpha=1}
+// járókelők
+for(let i=0;i<34;i++){const v=(28+zaj(i+100)*22)*(i%2?1:-1),y=ho+52+zaj(i+200)*80,m=.8+(y-ho)/130,al=i%7==0,P=1500+zaj(i+300)*2600;let x=al?(80+zaj(i+400)*800+Math.floor(T/(400+i*40))*230)%W:((zaj(i+500)*P+v*T)%P+P)%P-100;const vv=al?0:v,n=Math.max(1,Math.min(20,Math.round(Math.abs(vv)*s/3)));G.globalAlpha=1/n;for(let q=0;q<n;q++){const X=x+vv*s*q/n;if(X<-20||X>W+20)continue;G.fillStyle=e>.6?'#15151f':['#9e3b32','#2f5d7c','#3b3b46','#6d7a3a','#c98a3a'][i%5];G.beginPath();G.ellipse(X,y-14*m,6*m,14*m,0,0,7);G.fill();G.fillStyle=e>.6?'#1c1c28':'#d9a27f';G.beginPath();G.arc(X,y-33*m,5*m,0,7);G.fill()}G.globalAlpha=1}}
+const mpsz=v=>v>=100?Math.round(v):v>=10?v.toFixed(0):v.toFixed(1).replace('.',',').replace(',0','');
+function gyki(){const ik=PE[pe]*60/(fi*25);$('#ik').textContent=mpsz(ik)+' mp';$('#db').textContent=fi*25;$('#sx').textContent=mpsz(ik*25)+'×';$('#po').textContent=PE[pe]>=60?(PE[pe]/60+' óra').replace('.',','):PE[pe]+' perc';$('#fo').textContent=fi+' mp';$('#zo').textContent=ZN[za];$('#pe').value=pe;$('#fi').value=fi;$('#za').value=za;$('#mi').innerHTML=TE.map((t,i)=>`<button data-i="${i}">${t[0]}</button>`).join('');$$('#mi button').forEach(b=>b.onclick=()=>{const t=TE[b.dataset.i];pe=PE.indexOf(t[1]);fi=t[2];za=t[3];gyki()});
+const l=[];const s=ZA[za];if(s>ik*.95)l.push('<b class="rossz">Nem fér bele:</b> a záridő hosszabb, mint a két kép közti idő.');if(ik<1)l.push('Egy másodpercnél sűrűbben: ehhez inkább <b>videót</b> vegyél fel, és gyorsítsd a vágóban.');else if(ik<=3)l.push('Jó <b>embereknek, forgalomnak</b>: a felhők még alig mozdulnak.');else if(ik<=9)l.push('Jó <b>gyors felhőknek</b>, piacnak. Az emberek már ugrálnak.');else if(ik<=25)l.push('Jó <b>lassú felhőknek, naplementének</b>. Az emberek csak felvillannak.');else l.push('Jó <b>árnyéknak, virágnak, építkezésnek</b>. Ami jön-megy, eltűnik.');
+l.push(s/ik<.1?'Rövid záridő: minden kép éles, a mozgás <b>darabos</b>.':s/ik<.8?'A záridő kitölti az idő egy jó részét: a mozgás <b>folyik</b>. Nappal ehhez kis rekesz vagy szürkeszűrő kell.':'');if(PE[pe]>=90)l.push('Közben lemegy a nap: <b>kézi beállítás</b> mellett besötétedik. Ez itt cél, nem hiba.');$('#gm').innerHTML=l.filter(Boolean).map(x=>'<p>'+x+'</p>').join('')}
+$('#pe').oninput=e=>{pe=+e.target.value;gyki()};$('#fi').oninput=e=>{fi=+e.target.value;gyki()};$('#za').oninput=e=>{za=+e.target.value;gyki()};
+// lassítás
+const L=$('#lk').getContext('2d'),FP=[25,50,100,180];let fp=3,ut=false;const TS=.5;
+const CS=[...Array(90)].map((_,i)=>{const a=(zaj(i)-.5)*2;return{vx:a*330,vy:-(260+zaj(i+9)*420)*(1-.45*Math.abs(a)),r:2+zaj(i+5)*6}});
+function viz(t){const W=960,h=540,v=360,g=1300;const q=L.createLinearGradient(0,0,0,v);q.addColorStop(0,'#10303f');q.addColorStop(1,'#2f7f96');L.fillStyle=q;L.fillRect(0,0,W,v);const ty=t*0+.09,y=lp(-40,v,t/ty);if(t<ty+.03){L.fillStyle='#FF7A2F';L.beginPath();L.arc(480,Math.min(y,v+30),38,0,7);L.fill()}
+const d=t-ty;if(d>0){L.fillStyle='#d8f4fb';const m=Math.min(1,d/.05),b=Math.max(0,150*Math.sin(Math.min(Math.PI,d*7.4))),ww=70+240*Math.min(1,d*2.4);L.globalAlpha=.75;L.beginPath();L.moveTo(480-ww-30,v+4);L.quadraticCurveTo(480-ww,v-b*.2,480-ww*.95,v-b);L.quadraticCurveTo(480-ww*.62,v-b*.2,480-ww*.45,v+6);L.lineTo(480+ww*.45,v+6);L.quadraticCurveTo(480+ww*.62,v-b*.2,480+ww*.95,v-b);L.quadraticCurveTo(480+ww,v-b*.2,480+ww+30,v+4);L.fill();L.globalAlpha=1;CS.forEach(c=>{const X=480+c.vx*d*1.5+(c.vx>0?50:-50)*m,Y=v+c.vy*d*1.35+g*d*d*.9;if(Y<v+4){L.beginPath();L.arc(X,Y,c.r,0,7);L.fill()}})}
+L.fillStyle='#123f50';L.fillRect(0,v,W,h-v);L.strokeStyle='rgba(216,244,251,.45)';L.lineWidth=4;if(d>0)for(let k=0;k<4;k++){const R=d*900-k*70;if(R>10){L.beginPath();L.ellipse(480,v+42,R,R*.16,0,0,7);L.stroke()}}}
+function laki(){const f=FP[fp],x=f/25;$('#fp').innerHTML=FP.map((v,i)=>`<button data-i="${i}" aria-pressed="${i==fp}">${v} kép/mp</button>`).join('');$$('#fp button').forEach(b=>b.onclick=()=>{fp=+b.dataset.i;laki()});$('#lh').textContent=mpsz(TS*x)+' mp';$('#lz').textContent='1/'+(ut?50:f*2);$('#lf').textContent=ut||f==25?'0 Fé':mpsz(Math.log2(x))+' Fé';$('#ut').setAttribute('aria-pressed',ut);
+$('#lm').innerHTML=ut?`<p>Ez csak <b>${Math.round(TS*25)} valódi kép</b>, ${mpsz(x)}-szeresére nyújtva. Mindegyik ${mpsz(x)} kockán át áll: <b>diavetítés</b>. A vágóprogram kitalálhat köztes képeket, de a vízcseppeknél elrontja.</p>`:f==25?'<p>Ez a valódi sebesség. Pislogsz, és vége.</p>':`<p>${Math.round(TS*f)} valódi kép fél másodpercből. <b>Sima</b>, mert minden kocka új.</p><p>${f==180?'A G9-en: High Speed Video, 180 kép, Full HD. <b>Nincs autofókusz és nincs hang.</b> ':''}Rövidebb záridő, kevesebb fény: kint, napon könnyű, bent sötét lesz.</p>`}
+$('#ut').onclick=()=>{ut=!ut;if(ut&&!fp)fp=3;laki()};
+let ful='gy',t0=0;function fut(t){if(!t0)t0=t;const s=(t-t0)/1000;if(ful=='gy'){const n=fi*25,k=Math.floor(s*25)%(n+12),i=Math.min(n-1,k),H=PE[pe]*60;ter(i*H/n+500,ZA[za],H+500)}else{const f=FP[fp],n=Math.round(TS*f),per=n+12;let k=Math.floor(s*25)%per;k=Math.min(k,n-1);let T=k/f;if(ut)T=Math.floor(T*25)/25;viz(T)}requestAnimationFrame(fut)}
+fulek(k=>{ful=k;t0=0});gyki();laki();requestAnimationFrame(fut);
+</script></body></html>

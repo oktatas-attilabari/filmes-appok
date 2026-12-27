@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mennyi az egy kicsi?</title>
+<style>
+:root{--bg:#17171C;--k:#24242C;--w:#fff;--m:#B9B9C6;--y:#FFD60A;--p:#FF4FA3;--b:#4DB8F0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--w);font:18px/1.45 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{max-width:920px;margin:0 auto;padding:16px 16px 48px}
+h1,h2{font-family:Arial,Helvetica,sans-serif;line-height:1.15;margin:0;text-wrap:balance}h1{font-size:clamp(28px,5.5vw,44px)}h2{font-size:clamp(23px,4vw,31px);margin:0 0 8px}
+p{margin:8px 0;max-width:62ch}
+nav{display:flex;gap:8px;margin:16px 0 20px;flex-wrap:wrap}
+button{font:700 18px Arial,Helvetica,sans-serif;border:0;border-radius:10px;padding:13px 18px;background:var(--k);color:var(--w);cursor:pointer;min-height:48px;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+nav button[aria-selected=true],.fo{background:var(--y);color:#17171C}
+button:disabled{opacity:.4;cursor:default}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tal{background:#0E0E12;border-radius:14px;padding:0;aspect-ratio:1;width:100%;max-height:62vh;position:relative;overflow:hidden}
+.tal canvas{width:100%;height:100%;display:block}
+.tal.jo{box-shadow:0 0 0 5px #4CD37B}.tal.nem{box-shadow:0 0 0 5px var(--p)}
+.sor{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.hal{height:8px;background:var(--k);border-radius:8px;overflow:hidden;margin:14px 0}.hal i{display:block;height:100%;background:var(--y);width:0}
+.er{display:grid;grid-template-columns:1fr 1fr;gap:16px}.doboz{background:var(--k);border-radius:14px;padding:18px}
+.osz{display:flex;align-items:flex-end;gap:12px;height:190px;margin:12px 0 4px}.osz div{flex:1;text-align:center;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.osz i{display:block;border-radius:6px 6px 0 0;margin-top:4px}.osz small{font-weight:400;color:var(--m);height:26px;font-size:15px}
+#szoba{width:100%;border-radius:14px;display:block;background:#000}
+.csik{margin:10px 0}.csik b{display:block;margin-bottom:4px}.csik span{display:block;height:22px;background:var(--k);border-radius:6px;overflow:hidden}.csik i{display:block;height:100%}
+.lep{display:grid;grid-template-columns:repeat(8,1fr);gap:0;border-radius:10px;overflow:hidden;margin:6px 0}.lep span{height:clamp(64px,14vw,120px);display:flex;align-items:flex-end;justify-content:center;font-size:14px;padding-bottom:4px}
+.nagy{font:700 clamp(40px,9vw,68px)/1 Arial;color:var(--y)}
+@media(max-width:640px){.er{grid-template-columns:1fr}nav button{flex:1 1 30%;padding:11px 6px;font-size:16px}}
+</style></head><body><main>
+<h1>Mennyi az egy kicsi?</h1>
+<nav role="tablist"><button role="tab" data-t="j">1. Pöttyök</button><button role="tab" data-t="g">2. Gyertyák</button><button role="tab" data-t="l">3. Lépcső</button><button role="tab" data-t="c">Csoportátlag</button></nav>
+
+<section id="j">
+ <div id="j0"><h2>Melyik oldalon van több pötty?</h2><p>Egy pillanatra felvillan két halom. Koppints arra, amelyikben szerinted több van. Ne számolj, úgysem lesz rá idő.</p><p>36 kérdés, nagyjából két perc. A program egyre nehezebbet ad, úgyhogy hibázni fogsz. Pont ez a mérés.</p><div class="sor"><button class="fo" id="rajt">Kezdjük</button></div></div>
+ <div id="j1" hidden><div class="hal" aria-hidden="true"><i id="hal"></i></div><div class="par"><button class="tal" id="a" aria-label="Bal oldali halom"><canvas></canvas></button><button class="tal" id="b" aria-label="Jobb oldali halom"><canvas></canvas></button></div><p id="uz" aria-live="polite" style="text-align:center;font-weight:700;min-height:1.5em"></p></div>
+ <div id="j2" hidden><h2 id="fej"></h2><p>Ennyi pluszpötty kellett ahhoz, hogy öt kérdésből nagyjából négyszer eltaláld:</p><div class="er"><div class="doboz"><b>Hány pötty kellett?</b><div class="osz" id="o1"></div></div><div class="doboz"><b>Ez hány százalék?</b><div class="osz" id="o2"></div></div></div><p id="mag"></p><p style="color:var(--m)">Ennyi kérdés egy embernél még pontatlan mérés, a sárga oszlopok nálad ugrálhatnak. Diktáld be a tanárodnak a három kék számot: az egész csoport átlagán látszik igazán.</p><div class="sor"><button class="fo" id="ujra">Még egyszer</button><button id="tov">Tovább a gyertyákhoz</button></div></div>
+</section>
+
+<section id="g" hidden><h2>Gyújts meg még egyet!</h2><p id="gsz"></p><canvas id="szoba" width="1200" height="560" role="img" aria-label="Szoba, amelyet gyertyák világítanak meg"></canvas><div class="sor"><button class="fo" id="p1">+1 gyertya</button><button id="p2">Dupla annyi</button><button id="p0">Elölről</button></div>
+<div class="csik"><b>Ennyi fény van a szobában</b><span><i id="c1" style="background:var(--b)"></i></span></div><div class="csik"><b>Ennyinek érzed</b><span><i id="c2" style="background:var(--y)"></i></span></div><p>Két gombnyomás, két különböző világ: a <b>+1</b> mindig ugyanannyi fényt ad hozzá, a <b>dupla</b> mindig ugyanannyit <b>érzésre</b>.</p></section>
+
+<section id="l" hidden><h2>Melyik sor nő egyenletesen?</h2><p>Nézd meg mindkettőt, és dönts, mielőtt megmutatom a számokat.</p>
+<b>A sor</b><div class="lep" id="la"></div><b>B sor</b><div class="lep" id="lb"></div>
+<div class="sor"><button class="fo" id="mut">Mutasd a számokat</button><button id="ha">Hallgasd meg az A sort</button><button id="hb">Hallgasd meg a B sort</button></div>
+<div id="lm" class="doboz" hidden><p><b>Az A sorban</b> mindig ugyanannyi fényt adunk hozzá. A sötét végén nagyot ugrik, a világos végén alig látsz különbséget.</p><p><b>A B sorban</b> mindig duplázunk. Ezt érzed egyenletesnek.</p><p>Ezért számol duplázással a fényképezőgép (ISO 100, 200, 400, 800), és ezért mérjük a hangerőt decibelben. A hangnál itt ugyanazt a két sort hallod, fény helyett hangenergiával.</p></div></section>
+<section id="c" hidden><h2>Az egész csoport egyben</h2><p>A tanár tölti ki. Mindenkitől három szám kell, a kék oszlopok fölül. Írd be szóközzel elválasztva, például: <b>3 9 35</b>, aztán Enter.</p><form class="sor" id="fr"><input id="be" inputmode="numeric" autocomplete="off" aria-label="Három szám szóközzel" style="font:700 22px Arial;padding:12px;border-radius:10px;border:0;width:190px"><button class="fo">Hozzáad</button><button type="button" id="vi">Utolsó törlése</button></form><p id="ct" aria-live="polite"></p><div class="er"><div class="doboz"><b>Hány pötty kellett?</b><div class="osz" id="o3"></div></div><div class="doboz"><b>Ez hány százalék?</b><div class="osz" id="o4"></div></div></div></section>
+<p style="margin:28px 0 0;font-size:15px"><a href="index.html" style="color:#9a9aa6">Többi app</a> · <a href="forrasok.html" style="color:#9a9aa6">Képek, hangok forrása</a></p></main><script>
+const $=q=>document.querySelector(q),rnd=n=>Math.random()*n;
+// lineáris fény → sRGB
+const srgb=v=>{v=Math.max(0,Math.min(1,v));return Math.round(255*(v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055))};
+function ful(t){for(const s of ['j','g','l','c'])$('#'+s).hidden=s!=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==t));if(t=='g')szoba()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ful(b.dataset.t));
+// ---- 1. pöttyök: Bayes-féle küszöbmérés három alapszinten
+const ALAP=[12,48,192],DB=12,W=Array.from({length:60},(_,i)=>.02*Math.pow(1.065,i));
+const fi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+const psz=(r,w)=>.02+.96*fi(Math.log(1+r)/(Math.SQRT2*w)); // helyes válasz esélye
+const kuszob=w=>Math.exp(.8416*Math.SQRT2*w)-1; // ~80%
+let post,sorr,i,most,var_=false;
+const atl=p=>{const s=p.reduce((a,b)=>a+b);return Math.exp(p.reduce((a,b,k)=>a+b*Math.log(W[k]),0)/s)};
+function rajt(){post=ALAP.map(()=>W.map(w=>Math.exp(-Math.pow(Math.log(w/.16)/.8,2)/2)));sorr=[];for(let k=0;k<DB;k++)sorr.push(...[0,1,2].sort(()=>Math.random()-.5));i=0;$('#j0').hidden=$('#j2').hidden=true;$('#j1').hidden=false;kov()}
+function halom(c,n,ter){const s=c.width=c.height=600,x=c.getContext('2d');x.fillStyle='#FFD60A';const R=s/2-46;let r=Math.sqrt(ter/n/Math.PI);const P=[];let pr=0;while(P.length<n&&pr<60000){pr++;const a=rnd(6.2832),d=Math.sqrt(Math.random())*R,q=r*(.75+rnd(.5)),X=s/2+d*Math.cos(a),Y=s/2+d*Math.sin(a);if(P.every(o=>Math.hypot(o[0]-X,o[1]-Y)>o[2]+q+2))P.push([X,Y,q])}if(P.length<n)return halom(c,n,ter*.8);for(const o of P){x.beginPath();x.arc(o[0],o[1],o[2],0,7);x.fill()}}
+const torol=()=>['#a','#b'].forEach(q=>{const c=$(q+' canvas');c.width=c.width;$(q).className='tal'});
+function kov(){torol();$('#uz').textContent='';$('#hal').style.width=100*i/sorr.length+'%';if(i>=sorr.length)return vege();
+ const k=sorr[i],n=ALAP[k],r=kuszob(atl(post[k]))*(.8+rnd(.5)),m=Math.max(n+1,Math.round(n*(1+r))),jobb=Math.random()<.5;most={k,r:m/n-1,jobb};var_=false;
+ setTimeout(()=>{const T=60000,egy=Math.random()<.5;/* felében az összterület egyezik, felében a pöttyméret */const ta=T,tb=egy?T:T*m/n;halom($('#'+(jobb?'a':'b')+' canvas'),n,ta);halom($('#'+(jobb?'b':'a')+' canvas'),m,tb);var_=true;setTimeout(()=>{['#a','#b'].forEach(q=>{const c=$(q+' canvas');c.width=c.width});if(var_)$('#uz').textContent='Melyikben volt több?'},750)},450)}
+function val(j){if(!var_)return;var_=false;const jo=j==most.jobb,p=post[most.k];W.forEach((w,q)=>{const e=psz(most.r,w);p[q]*=jo?e:1-e});$(j?'#b':'#a').classList.add(jo?'jo':'nem');$('#uz').textContent=jo?'Talált':'Nem ez volt';i++;setTimeout(kov,520)}
+$('#a').onclick=()=>val(false);$('#b').onclick=()=>val(true);
+addEventListener('keydown',e=>{if($('#j1').hidden)return;if(e.key=='ArrowLeft')val(false);if(e.key=='ArrowRight')val(true)});
+const o=(q,v,u,sz)=>$(q).innerHTML=v.map((z,k)=>`<div>${z}${u}<i style="height:${Math.max(4,130*z/Math.max(...v))}px;background:${sz}"></i><small>${ALAP[k]} mellé</small></div>`).join('');
+const L=[];function csop(){$('#ct').textContent=L.length?L.length+' ember. Utoljára: '+L[L.length-1].join(', '):'Még nincs adat.';if(!L.length){$('#o3').innerHTML=$('#o4').innerHTML='';return}
+ const g=[0,1,2].map(k=>Math.exp(L.reduce((s,v)=>s+Math.log(v[k]),0)/L.length));o('#o3',g.map(v=>Math.round(v)),'','var(--b)');o('#o4',g.map((v,k)=>Math.round(100*v/ALAP[k])),'%','var(--y)')}
+$('#fr').onsubmit=e=>{e.preventDefault();const v=$('#be').value.trim().split(/[^0-9]+/).map(Number);if(v.length!=3||v.some(q=>!(q>0))){$('#ct').textContent='Három szám kell, például: 3 9 35';return}L.push(v);$('#be').value='';csop()};$('#vi').onclick=()=>{L.pop();csop()};
+function vege(){$('#j1').hidden=true;$('#j2').hidden=false;const r=post.map(p=>kuszob(atl(p))),db=r.map((q,k)=>Math.max(1,Math.round(q*ALAP[k]))),pc=r.map(q=>Math.round(q*100)),a=Math.round(100*Math.exp(r.reduce((s,q)=>s+Math.log(q),0)/3));
+ o('#o1',db,'','var(--b)');o('#o2',pc,'%','var(--y)');$('#fej').innerHTML=`A te számod: <span class="nagy">${a}%</span>`;
+ $('#mag').innerHTML=`<b>Ez Weber törvénye.</b> Nem az számít, hány pöttyöt teszek hozzá, hanem hogy a meglévőnek <b>hányad részét</b>. Fénynél, hangnál és súlynál is így működsz.`}
+$('#rajt').onclick=$('#ujra').onclick=rajt;$('#tov').onclick=()=>ful('g');
+// ---- 2. gyertyák
+let n=1,elo=0;const MAX=128;
+function szoba(){const c=$('#szoba'),x=c.getContext('2d'),w=c.width,h=c.height,L=n/MAX*.9;const f=(r,g,b,k=1)=>`rgb(${srgb(r*L*k)},${srgb(g*L*k)},${srgb(b*L*k)})`;
+ x.fillStyle=f(.62,.5,.36,.7);x.fillRect(0,0,w,h);x.fillStyle=f(.4,.26,.15,.8);x.fillRect(0,h*.7,w,h*.3);
+ // kép a falon
+ x.fillStyle=f(.3,.18,.1);x.fillRect(90,60,250,210);x.fillStyle=f(.55,.75,.9);x.fillRect(108,78,214,174);x.fillStyle=f(.3,.55,.25);x.beginPath();x.moveTo(108,252);x.lineTo(190,140);x.lineTo(250,215);x.lineTo(290,170);x.lineTo(322,252);x.fill();
+ // könyvek
+ [[.75,.2,.2],[.2,.45,.7],[.85,.7,.25],[.3,.6,.35],[.6,.3,.6]].forEach((q,k)=>{x.fillStyle=f(...q);x.fillRect(900+k*42,h*.7-150+k%3*14,36,150-k%3*14)});
+ // macska
+ x.fillStyle=f(.85,.55,.28);x.beginPath();x.ellipse(620,h*.7-62,62,78,0,0,7);x.fill();x.beginPath();x.arc(620,h*.7-165,48,0,7);x.fill();x.beginPath();x.moveTo(578,h*.7-188);x.lineTo(584,h*.7-236);x.lineTo(614,h*.7-208);x.moveTo(662,h*.7-188);x.lineTo(656,h*.7-236);x.lineTo(626,h*.7-208);x.fill();x.fillStyle=f(.05,.08,.05);x.beginPath();x.ellipse(602,h*.7-170,6,9,0,0,7);x.ellipse(638,h*.7-170,6,9,0,0,7);x.fill();
+ // gyertyák
+ const sor=Math.min(n,32);for(let k=0;k<n;k++){const o=k%32,r=Math.floor(k/32),X=w/2+(o-(Math.min(32,n-r*32)-1)/2)*34,Y=h*.8+r*30;x.fillStyle='#e9e2cf';x.fillRect(X-4,Y,8,22);x.fillStyle='#FFD98A';x.beginPath();x.ellipse(X,Y-8,4.5,9,0,0,7);x.fill()}
+ $('#c1').style.width=100*n/MAX+'%';$('#c2').style.width=100*(Math.log2(n)+1)/(Math.log2(MAX)+1)+'%';
+ const sz=elo?Math.round(100*(n-elo)/elo):0;$('#gsz').innerHTML=`<b>${n} gyertya.</b> `+(elo?(sz>=20?`Ez ${sz}%-kal több fény. Rögtön látod.`:sz>=5?`Ez ${sz}%-kal több fény. Észrevetted?`:`Ez csak ${sz<1?'0,'+Math.round(1000*(n-elo)/elo):sz}%-kal több fény. Pedig ugyanakkora gyertya, mint az első.`):'Nyomd meg a +1 gombot néhányszor, és figyeld a macskát.');
+ $('#p1').disabled=$('#p2').disabled=false;if(n>=MAX)$('#p1').disabled=$('#p2').disabled=true;if(n*2>MAX)$('#p2').disabled=true}
+const kapcs=k=>{elo=n;n=Math.min(MAX,k);szoba()};$('#p1').onclick=()=>kapcs(n+1);$('#p2').onclick=()=>kapcs(n*2);$('#p0').onclick=()=>{n=1;elo=0;szoba()};
+// ---- 3. lépcső
+const A=[1,2,3,4,5,6,7,8].map(k=>k/8),B=[7,6,5,4,3,2,1,0].map(k=>Math.pow(2,-k));
+const lep=(q,v,e)=>$(q).innerHTML=v.map((z,k)=>{const g=srgb(z);return`<span style="background:rgb(${g},${g},${g});color:${g>120?'#17171C':'#fff'}"></span>`}).join('');lep('#la',A);lep('#lb',B);
+$('#mut').onclick=()=>{$('#lm').hidden=false;[['#la',A],['#lb',B]].forEach(([q,v])=>[...$(q).children].forEach((e,k)=>e.textContent=q=='#la'?(k+1)*16:Math.round(v[k]*128)));$('#mut').disabled=true};
+let ac;const szol=v=>{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume();const t=ac.currentTime+.05;v.forEach((e,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=500;const amp=.35*Math.sqrt(e),s=t+k*.42;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(amp,s+.02);g.gain.setValueAtTime(amp,s+.28);g.gain.linearRampToValueAtTime(0,s+.31);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.33)})};
+$('#ha').onclick=()=>szol(A);$('#hb').onclick=()=>szol(B);
+csop();ful('j');
+</script></body></html>
